@@ -9,6 +9,9 @@ import java.util.List;
 public interface CvMapper {
 
 
+    List<EmbeddedCvRecord> findProfileByFilename(@Param("filenames") List<String> filenames);
+
+
     List<EmbeddedCvRecord> findByFilename(@Param("filenames") List<String> filenames);
 
 

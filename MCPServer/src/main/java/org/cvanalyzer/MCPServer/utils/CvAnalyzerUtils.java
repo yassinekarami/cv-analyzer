@@ -2,6 +2,7 @@ package org.cvanalyzer.MCPServer.utils;
 
 import org.cvanalyzer.MCPServer.record.CvMatchingResponseRecord;
 import org.springframework.ai.document.Document;
+import org.springframework.util.CollectionUtils;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -34,4 +35,20 @@ public class CvAnalyzerUtils {
                 .distinct()
                 .toList();
     }
+
+
+    public static Map<String, Set<String>> extractFileNameAndCategoriesFromMetadatas(Set<Map<String, Object>> metadatas) {
+
+        Map<String, Set<String>> result = new HashMap<>();
+
+        for (Map<String, Object> metadata : metadatas) {
+            String filename = (String) metadata.get("filename");
+            String category = (String) metadata.get("categorie");
+
+            result.computeIfAbsent(filename, key -> new HashSet<>()).add(category);
+        }
+
+        return result;
+    }
+
 }

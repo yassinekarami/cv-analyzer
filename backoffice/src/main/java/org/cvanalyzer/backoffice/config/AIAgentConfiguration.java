@@ -32,7 +32,8 @@ import static org.cvanalyzer.backoffice.utils.Prompts.AGENT_DEFAULT_SYSTEM_PROMP
 public class AIAgentConfiguration {
 
 
-    @Value("${calnode.mcp.api-key}") String apiKey;
+//    @Value("${calnode.mcp.api-key}")
+//    String apiKey;
     /**
      * the conversation uuid
      */
@@ -107,21 +108,21 @@ public class AIAgentConfiguration {
 
 
 
-    @Bean
-    public WebClientCustomizer calnodeMcpAuthCustomizer() {
-        return webClientBuilder -> webClientBuilder.filter(calnodeBearerFilter());
-    }
-
-    private ExchangeFilterFunction calnodeBearerFilter() {
-        return (request, next) -> {
-            if (request.url().getPort() == 3000) {
-                ClientRequest authorizedRequest = ClientRequest.from(request)
-                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
-                        .build();
-                return next.exchange(authorizedRequest);
-            }
-            return next.exchange(request);
-        };
-    }
+//    @Bean
+//    public WebClientCustomizer calnodeMcpAuthCustomizer() {
+//        return webClientBuilder -> webClientBuilder.filter(calnodeBearerFilter());
+//    }
+//
+//    private ExchangeFilterFunction calnodeBearerFilter() {
+//        return (request, next) -> {
+//            if (request.url().getPort() == 3000) {
+//                ClientRequest authorizedRequest = ClientRequest.from(request)
+//                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+//                        .build();
+//                return next.exchange(authorizedRequest);
+//            }
+//            return next.exchange(request);
+//        };
+//    }
 
 }

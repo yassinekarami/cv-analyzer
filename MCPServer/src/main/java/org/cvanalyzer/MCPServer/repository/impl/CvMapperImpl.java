@@ -20,7 +20,7 @@ public class CvMapperImpl implements CvMapper {
     }
 
     @Override
-    public List<EmbeddedCvRecord> findByFilename(List<String> filenames) {
+    public List<EmbeddedCvRecord> findProfileByFilename(List<String> filenames) {
 
         if (filenames == null || filenames.isEmpty()) {
             return List.of();
@@ -33,6 +33,34 @@ public class CvMapperImpl implements CvMapper {
                     metadata
                 FROM importedcvvs
                 WHERE metadata->>'filename' IN (%s) AND metadata ->>'categorie' = 'profile'
+                """.formatted(
+                String.join(",", Collections.nCopies(filenames.size(), "?"))
+        );
+
+        return jdbcTemplate.query(sql, (rs, rowNum) ->
+                        new EmbeddedCvRecord(
+                                rs.getString("filename"),
+                                rs.getString("content"),
+                                rs.getString("metadata")
+                        ),
+                filenames.toArray()
+        );
+    }
+
+    @Override
+    public List<EmbeddedCvRecord> findByFilename(List<String> filenames) {
+
+        if (filenames == null || filenames.isEmpty()) {
+            return List.of();
+        }
+
+        String sql = """
+                SELECT
+                    metadata->>'filename' AS filename,
+                    content,
+                    metadata
+                FROM importedcvvs
+                WHERE metadata->>'filename' IN (%s)
                 """.formatted(
                 String.join(",", Collections.nCopies(filenames.size(), "?"))
         );

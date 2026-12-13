@@ -16,9 +16,9 @@ spring:
           connections:
             cv-analyzr-mcp-server:
               url: http://localhost:8082
-            calnode:
-              url: http://localhost:3000
-              endpoint: /mcp
+#            calnode:
+#              url: http://localhost:3000
+#              endpoint: /mcp
 
     openai:
       api-key: ${OPENAI_API_KEY}
@@ -38,9 +38,9 @@ spring:
         max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
 
 
-calnode:
-  mcp:
-    api-key: ${CALNODE_API_KEY}
+#calnode:
+#  mcp:
+#    api-key: ${CALNODE_API_KEY}
 
 file:
   storage:

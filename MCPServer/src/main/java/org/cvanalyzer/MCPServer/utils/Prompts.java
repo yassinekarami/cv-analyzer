@@ -2,6 +2,26 @@ package org.cvanalyzer.MCPServer.utils;
 
 public class Prompts {
 
+    public static final String AGENT_EVALUATION_PROMPT = """
+            You are an experienced HR specialist.
+            
+            Your task is to evaluate the candidate's CV information for the category: %s.
+            
+            The following content contains structured information extracted from the candidate's CV:
+            
+            %s
+            
+            Evaluation guidelines:
+            - Assess the relevance and quality of the information for the specified category.
+            - Identify the candidate's strengths.
+            - Identify weaknesses or missing information.
+            - Evaluate the consistency and completeness of the provided information.
+            - Base your assessment exclusively on the provided data.
+            - Do not make assumptions or invent information.
+            
+            Return a clear, objective and structured evaluation.
+            """;
+
     public static final String EXTRACT_USEFUL_DATA_FROM_STRING = """
             You are hiring a software engineer / IT / DEVOPS
             you have to extract the useful data from the given string

@@ -37,18 +37,18 @@ services:
       - backoffice
     depends_on:
       - backoffice
-  calnode:
-    image: ghcr.io/calnode/calnode:latest
-    container_name: calnode
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
-    environment:
-      PORT: 3000
-      BASE_URL: http://localhost:3000
-      DATABASE_URL: sqlite:///data/calnode.db
-    volumes:
-      - ./data:/data
+#  calnode:
+#    image: ghcr.io/calnode/calnode:latest
+#    container_name: calnode
+#    restart: unless-stopped
+#    ports:
+#      - "3000:3000"
+#    environment:
+#      PORT: 3000
+#      BASE_URL: http://localhost:3000
+#      DATABASE_URL: sqlite:///data/calnode.db
+#    volumes:
+#      - ./data:/data
 
 
   postgres:

@@ -57,7 +57,7 @@ public class CvScoreServiceImpl implements CvScoreService {
     }
 
     private List<CvScoreResponseRecord> retrieveCvDetailsFromFilename(List<String> filesname) throws JsonProcessingException {
-        List<EmbeddedCvRecord> embeddedCvDtos = cvMapper.findByFilename(filesname);
+        List<EmbeddedCvRecord> embeddedCvDtos = cvMapper.findProfileByFilename(filesname);
         Map<String, List<EmbeddedCvRecord>> fileNameEmbeddingMap = new HashMap<>();
         List<CvScoreResponseRecord> response = new ArrayList<>();
 
