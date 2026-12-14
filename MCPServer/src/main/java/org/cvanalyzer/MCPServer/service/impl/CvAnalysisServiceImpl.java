@@ -122,9 +122,9 @@ public class CvAnalysisServiceImpl implements AnalyseService {
      * @param content the extracted CV content in JSON format
      * @return the configured evaluation agent
      */
-    private Node<String, String> buildNode(Graph<String, String> evaluationGraph, String categorie, String content) {
-        Agent<String, String>  agent = ModelGraphAgent.builder(evaluationGraph, chatModel)
-                .instructions(String.format(Prompts.AGENT_EVALUATION_PROMPT, content, categorie))
+    private Node<String, CvAgentAnalysisRecord> buildNode(Graph<String, CvAgentAnalysisRecord> evaluationGraph, String categorie, String content) {
+        Agent<String, CvAgentAnalysisRecord>  agent = ModelGraphAgent.builder(evaluationGraph, chatModel)
+                .instructions(String.format(Prompts.AGENT_EVALUATION_PROMPT, content, categorie, categorie))
                 .build();
 
         return AgentNodes.subAgent(categorie, agent);
@@ -159,44 +159,53 @@ public class CvAnalysisServiceImpl implements AnalyseService {
 
         Set<Map<String, Object>> metadatas = CvAnalyzerUtils.extractMetaData(similarCvs);
         List<String> filesName = CvAnalyzerUtils.extractFilesNameFromMetadatas(metadatas);
-        Map<String, Set<String>> filenameCategoriesMap = CvAnalyzerUtils.extractFileNameAndCategoriesFromMetadatas(metadatas);
+//        Map<String, Set<String>> filenameCategoriesMap = CvAnalyzerUtils.extractFileNameAndCategoriesFromMetadatas(metadatas);
         List<EmbeddedCvRecord> embeddedCvRecords = cvMapper.findByFilename(filesName);
 
         // Création du graphe qui définit la boucle d'exécution des outils.
         // Il accepte une entrée de type String et retourne une sortie de type String.
         // Graph used by each evaluation agent
         // Graph used by each evaluation agent
-        Graph<String, String> evaluationGraph = ToolCallLoop.builder()
+        Graph<String, CvAgentAnalysisRecord> evaluationGraph = ToolCallLoop.builder()
                 .inputType(String.class)
-                .outputType(String.class)
+                .outputType(CvAgentAnalysisRecord.class)
                 .build();
 
         // Build evaluation nodes
-        List<Node<String, String>> nodes = buildNodes(evaluationGraph, embeddedCvRecords);
+        List<Node<String, CvAgentAnalysisRecord>> nodes = buildNodes(evaluationGraph, embeddedCvRecords);
 
         // Create parallel evaluation node
-        Node<String, List<String>> parallelNode = AgentNodes.parallel(
+        Node<String, List<CvAgentAnalysisRecord>> parallelNode = AgentNodes.parallel(
                 "evaluation",
                 nodes,
                 SelectionPolicy.all()
         );
 
         // Build the main graph
-        Graph<String, List<String>> mainGraph = Graph.sequence(parallelNode).build();
+        Graph<String, List<CvAgentAnalysisRecord>> mainGraph = Graph.sequence(parallelNode).build();
 
         // Create the main agent
-        Agent<String, List<String>> evaluationAgent = GraphAgent.builder(mainGraph).build();
+        Agent<String, List<CvAgentAnalysisRecord>> evaluationAgent = GraphAgent.builder(mainGraph).build();
 
         // Execute all evaluations
-        List<String> results = evaluationAgent.result("").output();
+        List<CvAgentAnalysisRecord> results = evaluationAgent.result("").output();
 
-
+        float result = computeScore(results);
 
         return buildCvMatchingResponse(embeddedCvRecords);
     }
 
-    private List<Node<String, String>> buildNodes(Graph<String, String> evaluationGraph, List<EmbeddedCvRecord> embeddedCvRecords) {
-        List<Node<String, String>> nodes = new ArrayList<>();
+
+    private float computeScore(List<CvAgentAnalysisRecord> analysis) {
+        float result = 0.0f;
+        for (CvAgentAnalysisRecord a : analysis) {
+            result = result + CvAnalyzerUtils.applyCoefficient(a.category(), a.score());
+        }
+        return result / analysis.size();
+    }
+
+    private List<Node<String, CvAgentAnalysisRecord>> buildNodes(Graph<String, CvAgentAnalysisRecord> evaluationGraph, List<EmbeddedCvRecord> embeddedCvRecords) {
+        List<Node<String, CvAgentAnalysisRecord>> nodes = new ArrayList<>();
         embeddedCvRecords.forEach(rec -> {
             try {
                 CvMetadataAndContentRecord metadataRecord = objectMapper.readValue(rec.metadata(), CvMetadataAndContentRecord.class).withContent(rec.content());

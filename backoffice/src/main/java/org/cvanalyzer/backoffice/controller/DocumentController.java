@@ -64,13 +64,6 @@ public class DocumentController {
         MeetingScheduleRecord result = cvAnalysisService.scheduleMeeting();
         return ResponseEntity.ok().body(result);
     }
- //
-//    @GetMapping("/search/skills")
-//    public ResponseEntity<List<CvScoreResponseDto>> searchSkills(@RequestParam("query") List<String> query) {
-//        log.info("search for CV matching the following skills {}", query.toString());
-//        List<CvScoreResponseDto> res = agent.askAgent(Prompts.SKILL_MATCH, query.toString(), new TypeReference<List<CvScoreResponseDto>>() {});
-//        return ResponseEntity.ok().body(res);
-//    }
 //
 //    @PostMapping("/init/embedding")
 //    public ResponseEntity<String> initEmbedding() {

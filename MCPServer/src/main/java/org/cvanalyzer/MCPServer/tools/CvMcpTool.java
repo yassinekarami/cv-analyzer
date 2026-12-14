@@ -6,9 +6,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.cvanalyzer.MCPServer.record.CvMatchingResponseRecord;
 import org.cvanalyzer.MCPServer.record.CvRecord;
-import org.cvanalyzer.MCPServer.record.CvScoreResponseRecord;
 import org.cvanalyzer.MCPServer.service.impl.CvAnalysisServiceImpl;
-import org.cvanalyzer.MCPServer.service.impl.CvScoreServiceImpl;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
@@ -25,11 +23,6 @@ public class CvMcpTool {
      * cvAnalysisService containing method for analyzing and extract data
      */
     private final CvAnalysisServiceImpl cvAnalysisService;
-
-    /**
-     * cvScoreService used to compute the cv score
-     */
-    private final CvScoreServiceImpl cvScoreService;
 
     @McpTool(name = "extractCvDataFromString",
             description = "Extract structured information from a software engineer CV. " +
@@ -48,18 +41,6 @@ public class CvMcpTool {
     }
 
 
-    @McpTool(
-            name = "scoreComputeTool",
-            description = "Rank CV according to the skills in the query"
-    )
-    public McpSchema.CallToolResult  scoreCompute(
-            @McpToolParam(description = "contains the skills used to score the cv") String query)
-            throws JsonProcessingException {
-
-        List<CvScoreResponseRecord> result = cvScoreService.computeScore(query);
-        return McpSchema.CallToolResult.builder().structuredContent(result).isError(false).build();
-
-    }
 
     /**
      * Tool for performing a similarity search in vector store with the given query

@@ -1,6 +1,7 @@
 package org.cvanalyzer.MCPServer.constant;
 
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Arrays;
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.List;
 //OTHER           = 0.05
 
 @Getter
+@Slf4j
 public enum CategoriesEnum {
 
     PROFILE("profile", "0.10"),

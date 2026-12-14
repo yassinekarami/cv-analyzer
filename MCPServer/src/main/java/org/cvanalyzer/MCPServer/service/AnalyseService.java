@@ -3,7 +3,6 @@ package org.cvanalyzer.MCPServer.service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.cvanalyzer.MCPServer.record.CvMatchingResponseRecord;
 import org.cvanalyzer.MCPServer.record.CvRecord;
-import org.cvanalyzer.MCPServer.record.CvScoreResponseRecord;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.filter.Filter;
 

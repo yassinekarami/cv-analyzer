@@ -1,5 +1,6 @@
 package org.cvanalyzer.MCPServer.utils;
 
+import org.cvanalyzer.MCPServer.constant.CategoriesEnum;
 import org.cvanalyzer.MCPServer.record.CvMatchingResponseRecord;
 import org.springframework.ai.document.Document;
 import org.springframework.util.CollectionUtils;
@@ -51,4 +52,15 @@ public class CvAnalyzerUtils {
         return result;
     }
 
+
+    /**
+     * apply the coefficient
+     * @param category the category from which the coefficient will be got
+     * @param score the score for which the coefficient will be applied
+     * @return the category's coefficient multiply by the score
+     */
+    public static Float applyCoefficient(String category, Integer score) {
+        CategoriesEnum cat = CategoriesEnum.fromValue(category);
+        return Float.parseFloat(cat.getCoefficient()) * score;
+    }
 }

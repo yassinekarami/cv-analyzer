@@ -18,8 +18,20 @@ public class Prompts {
             - Evaluate the consistency and completeness of the provided information.
             - Base your assessment exclusively on the provided data.
             - Do not make assumptions or invent information.
+            - Assign a score between 0 and 100 based on the quality and relevance of the provided information.
+            - A missing piece of information should not automatically result in a score of zero.
             
-            Return a clear, objective and structured evaluation.
+            Scoring guidelines:
+            - 0-20: Very poor relevance or insufficient evidence.
+            - 21-40: Limited relevance and significant weaknesses.
+            - 41-60: Moderate relevance with noticeable gaps.
+            - 61-80: Good relevance with some weaknesses.
+            - 81-100: Excellent relevance, strong evidence and completeness.
+            
+            Return a structured evaluation containing:
+            - category: The category being evaluated (%s).
+            - score: An integer between 0 and 100.
+            - analysis: A clear, objective and structured evaluation explaining the assigned score.
             """;
 
     public static final String EXTRACT_USEFUL_DATA_FROM_STRING = """
@@ -102,34 +114,6 @@ public class Prompts {
             - Be consistent and deterministic in your decisions
         """
             ;
-
-
-    public static final String COMPUTE_SCORE_FOR_CATEGORIE =
-            """
-            You are an AI that evaluates CV content.
-    
-            Input data:
-            %s
-    
-            Task:
-            Evaluate the relevance and quality of the content .
-    
-            Scoring rules:
-            - Return a score between 0 and 1
-            - 0 = no relevant information
-            - 0.5 = partially relevant or incomplete
-            - 1 = highly relevant and complete
-    
-            Evaluation criteria:
-            - Presence of relevant keywords
-            - Level of detail
-            - Consistency with the category
-            - Clarity and structure
-    
-            Output format:
-            Return ONLY a decimal number between 0 and 1 (e.g., 0.0, 0.75, 1.0)
-            Do not add any explanation.
-            """;
 
     public static final String CONVERT_CV_PDF_INTO_JSON = """
 
